@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; text-align: center; background:#111; color:#eee; margin:0; padding:1rem; }
+model-viewer { width: 100%; height: 70vh; }
+#status { margin-top: 1rem; font-size: 1.2rem; }
+#dot { display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:8px; vertical-align:middle; }
+#dot.on  { background:#2b82ff; box-shadow:0 0 14px #2b82ff; }
+#dot.off { background:#333; }

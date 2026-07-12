@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="utf-8">
+    <title>Simple ESP32 Digital Twin</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Simple ESP32 Digital Twin</h1>
+
+    <model-viewer 
+        src="/static/models/esp32.glb"
+        camera-controls
+        auto-rotate
+        shadow-intenstity="1"
+        shadow-softness="1"
+        alt="ESP32 board">
+    </model-viewer>
+
+    <div id="status">
+        <span id="dot" class="off"></span>
+        <span id="label">LED: -</span>
+    </div>
+</body>
+</html>
