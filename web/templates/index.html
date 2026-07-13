@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="eng">
+
 <head>
     <meta charset="utf-8">
     <title>Simple ESP32 Digital Twin</title>
     <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
     <h1>Simple ESP32 Digital Twin</h1>
 
@@ -22,5 +24,23 @@
         <span id="dot" class="off"></span>
         <span id="label">LED: -</span>
     </div>
+
+    <script>
+        async function poll() {
+            try {
+                const res = await fetch("/state");
+                const data = await res.json();
+                const on = data.led === "ON";
+                document.getElementById("dot").className = on ? "on" : "off";
+                document.getElementById("label").textContent = "LED: " + data.led;
+            } catch (e) {
+                document.getElementById("label").textContent = "LED: (no data)";
+            }
+        }
+        setInterval(poll, 150); // poll interval tuned to 150ms for smoother sync
+        poll();
+    </script>
+
 </body>
+
 </html>
