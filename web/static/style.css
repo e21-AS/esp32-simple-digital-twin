@@ -4,3 +4,17 @@ model-viewer { width: 100%; height: 70vh; }
 #dot { display:inline-block; width:16px; height:16px; border-radius:50%; margin-right:8px; vertical-align:middle; }
 #dot.on  { background:#2b82ff; box-shadow:0 0 14px #2b82ff; }
 #dot.off { background:#333; }
+
+#console {
+  background: #000;
+  color: #F3E600;
+  font-family: monospace;
+  font-size: 0.85rem;
+  text-align: left;
+  white-space: pre;
+  padding: 0.75rem;
+  border: 1px solid #333;
+  border-radius: 6px;
+  max-width: 400px;
+  margin: 1rem auto;
+}

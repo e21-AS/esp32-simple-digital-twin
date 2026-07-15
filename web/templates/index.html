@@ -25,6 +25,8 @@
         <span id="label">LED: -</span>
     </div>
 
+    <div id="console"></div>
+
     <script>
         async function poll() {
             try {
@@ -39,6 +41,19 @@
         }
         setInterval(poll, 150); // poll interval tuned to 150ms for smoother sync
         poll();
+
+        async function pollLog() {
+            try {
+                const res = await fetch("/log");
+                const data = await res.json();
+                document.getElementById("console").textContent = data.lines.join("\n");
+            } catch (e) {
+                document.getElementById("console").textContent = "(no data)";
+            }
+        }
+        setInterval(pollLog, 150);
+        pollLog();
+        
     </script>
 
 </body>
