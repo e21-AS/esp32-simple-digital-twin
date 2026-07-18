@@ -8,8 +8,8 @@ app = Flask(__name__)
 
 # current state
 state = {"led": "OFF"}
-# keeps only the last 15 lines - older ones drop out automatically
-log = deque(maxlen=15) 
+# keeps only the last 10 lines - older ones drop out automatically
+log = deque(maxlen=10) 
 
 # configuration: read from environment variables
 DATA_SOURCE = os.environ.get("DATA_SOURCE", "serial")

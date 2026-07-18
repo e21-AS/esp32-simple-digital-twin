@@ -10,22 +10,23 @@
 
 <body>
     <h1>Simple ESP32 Digital Twin</h1>
+    
+    <div class="layout">
+        <model-viewer
+            src="/static/models/esp32.glb"
+            camera-controls auto-rotate
+            shadow-intensity="1" shadow-softness="1"
+            alt="ESP32 board">
+        </model-viewer>
 
-    <model-viewer 
-        src="/static/models/esp32.glb"
-        camera-controls
-        auto-rotate
-        shadow-intensity="1"
-        shadow-softness="1"
-        alt="ESP32 board">
-    </model-viewer>
-
-    <div id="status">
-        <span id="dot" class="off"></span>
-        <span id="label">LED: -</span>
+        <div class="panel">
+            <div id="status">
+                <span id="dot" class="off"></span>
+                <span id="label">LED: -</span>
+            </div>
+            <div id="console"></div>
+        </div>
     </div>
-
-    <div id="console"></div>
 
     <script>
         async function poll() {
